@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OBSIDIAN | Joyería Dark &amp; Rock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header sticky-top">
+      <div class="container-fluid d-flex justify-content-between align-items-center px-4 py-3">
+        <a href="#inicio" class="brand-logo text-decoration-none d-flex align-items-center gap-2">
+          <span class="brand-mark">◆</span>
+          <div>
+            <span class="brand-name d-block">OBSIDIAN</span>
+            <small class="brand-sub">DARK JEWELRY STUDIO</small>
+          </div>
+        </a>
+
+        <nav>
+          <ul class="menu d-flex align-items-center list-unstyled gap-3 m-0">
+            <li class="itemMenu"><a href="#inicio">Inicio</a></li>
+            <li class="itemMenu"><a href="#productos">Productos</a></li>
+            <li class="itemMenu"><a href="#categorias-bar">Categorías</a></li>
+            <li class="itemMenu"><a href="#pedidos">Pedidos</a></li>
+            <li class="itemMenu"><a href="#reseñas">Reseñas</a></li>
+            <li class="itemMenu">
+              <button
+                type="button"
+                class="btn btn-obsidian-outline btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#agregarProductoModal"
+              >
+                + Agregar Producto
+              </button>
+            </li>
+            <li class="itemMenu">
+              <button type="button" class="btn btn-obsidian btn-sm" id="open-cart">
+                Carrito (<span id="cart-counter-nav">0</span>)
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Notificaciones globales de la API -->
+      <div id="api-alert-container" class="container mt-3"></div>
+
+      <!-- Portada -->
+      <section id="inicio" class="portada text-center px-4 py-5">
+        <span class="badge-collection mb-3 d-inline-block">COLECCIÓN PERMANENTE &amp; EDICIÓN LIMITADA</span>
+        <h1>OBSIDIAN</h1>
+        <p class="mx-auto mt-3">
+          Joyería de autor en acero quirúrgico, plata y cristal carmesí. Piezas oscuras con carácter propio, fuera de serie.
+        </p>
+        <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+          <a href="#productos" class="btn btn-obsidian px-4 py-2">Explorar Catálogo</a>
+          <button
+            type="button"
+            class="btn btn-obsidian-outline px-4 py-2"
+            data-bs-toggle="modal"
+            data-bs-target="#agregarProductoModal"
+          >
+            Nuevo Producto
+          </button>
+        </div>
+      </section>
+
+      <!-- Productos y Categorías -->
+      <section id="productos" class="contenedorCards container my-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+          <div>
+            <h2 class="section-title mb-1">Catálogo</h2>
+            <p class="text-muted-obsidian mb-0">Stock sincronizado en tiempo real con MySQL</p>
+          </div>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <input
+              type="text"
+              id="buscador-productos"
+              class="form-control form-control-sm obsidian-input"
+              placeholder="Buscar pieza por nombre..."
+            />
+            <button id="btn-refrescar" class="btn btn-obsidian-outline btn-sm">
+              Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros de Categorías -->
+        <div id="categorias-bar" class="d-flex flex-wrap gap-2 mb-4">
+          <!-- Botones generados desde GET /api/categorias -->
+        </div>
+
+        <!-- Grilla de Productos -->
+        <div id="productos-container" class="products-grid">
+          <!-- Productos cargados desde GET /api/productos -->
+        </div>
+      </section>
+
+      <!-- Historial de Pedidos -->
+      <section id="pedidos" class="container my-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+          <div>
+            <h2 class="section-title mb-1">Historial de Pedidos</h2>
+            <p class="text-muted-obsidian mb-0">Pedidos registrados para el usuario activo (ID #1)</p>
+          </div>
+          <button id="btn-refrescar-pedidos" class="btn btn-obsidian-outline btn-sm">
+            Actualizar Pedidos
+          </button>
+        </div>
+
+        <div id="pedidos-container" class="row g-3">
+          <!-- Pedidos cargados desde GET /api/usuarios/1/pedidos -->
+        </div>
+      </section>
+
+      <!-- Sección de Reseñas -->
+      <section id="reseñas" class="container my-5">
+        <h2 class="section-title text-center mb-4">Reseñas</h2>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="card review-card h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="review-avatar">M</div>
+                  <div>
+                    <h5 class="card-title mb-0">Martín G.</h5>
+                    <small class="text-gold">★★★★★</small>
+                  </div>
+                </div>
+                <p class="card-text">
+                  El colgante Corazón de Cristal Carmesí tiene un peso y un brillo increíbles. Se nota la terminación artesanal desde el primer día.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="card review-card h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="review-avatar">C</div>
+                  <div>
+                    <h5 class="card-title mb-0">Camila R.</h5>
+                    <small class="text-gold">★★★★★</small>
+                  </div>
+                </div>
+                <p class="card-text">
+                  Compré la cadena dorada de acero quirúrgico y la uso todos los días sin sacármela. No perdió el tono ni mancha la piel.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="card review-card h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="review-avatar">L</div>
+                  <div>
+                    <h5 class="card-title mb-0">Lucas V.</h5>
+                    <small class="text-gold">★★★★★</small>
+                  </div>
+                </div>
+                <p class="card-text">
+                  El anillo sello Ónix llegó súper rápido y con packaging oscuro impecable. Definitivamente voy a volver por la edición limitada.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="redes-sociales" class="site-footer mt-5 py-4 px-4">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <span class="brand-name">OBSIDIAN</span>
+            <p class="text-muted-obsidian small mb-0">
+              Joyería Dark &amp; Rock — Proyecto Final Backend Java &amp; Spring Boot
+            </p>
+          </div>
+          <div class="d-flex gap-3">
+            <a href="https://www.instagram.com" target="_blank" class="footer-link">Instagram</a>
+            <a href="https://www.facebook.com" target="_blank" class="footer-link">Facebook</a>
+            <a href="https://www.x.com" target="_blank" class="footer-link">X / Twitter</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- CARRITO SIDEBAR -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+      <div class="cart-header">
+        <h3>Carrito <span id="cart-counter" class="cart-counter">0</span></h3>
+        <button type="button" id="close-cart" class="btn-close btn-close-white d-md-none" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="cart-content">
+        <div id="cart-error" class="alert alert-danger mx-3 mt-3 mb-0 py-2 px-3 small d-none"></div>
+
+        <ul id="carrito-items" class="cart-items list-unstyled m-0">
+          <!-- Items del carrito -->
+        </ul>
+
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong>$<span id="carrito-total">0.00</span></strong>
+          </div>
+
+          <div class="cart-actions">
+            <button id="vaciar-carrito" class="btn btn-obsidian-outline btn-sm">
+              Vaciar
+            </button>
+            <button id="realizar-compra" class="btn btn-obsidian btn-sm">
+              Realizar Pedido
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay para móviles -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Modal Agregar Producto -->
+    <div
+      class="modal fade"
+      id="agregarProductoModal"
+      tabindex="-1"
+      aria-labelledby="agregarProductoModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content obsidian-modal">
+          <div class="modal-header">
+            <h5 class="modal-title" id="agregarProductoModalLabel">Agregar Nuevo Producto</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <form id="form-producto">
+            <div class="modal-body">
+              <div id="form-producto-error" class="alert alert-danger py-2 small d-none"></div>
+
+              <div class="mb-3">
+                <label for="prod-nombre" class="form-label">Nombre del producto</label>
+                <input type="text" class="form-control obsidian-input" id="prod-nombre" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="prod-descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control obsidian-input" id="prod-descripcion" rows="2"></textarea>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label for="prod-precio" class="form-label">Precio (\$)</label>
+                  <input type="number" step="0.01" min="0.01" class="form-control obsidian-input" id="prod-precio" required />
+                </div>
+                <div class="col-6">
+                  <label for="prod-stock" class="form-label">Stock</label>
+                  <input type="number" min="0" class="form-control obsidian-input" id="prod-stock" required />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="prod-categoria" class="form-label">Categoría</label>
+                <select class="form-select obsidian-input" id="prod-categoria" required>
+                  <!-- Cargado dinámicamente desde GET /api/categorias -->
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label for="prod-imagen" class="form-label">URL de Imagen</label>
+                <input
+                  type="url"
+                  class="form-control obsidian-input"
+                  id="prod-imagen"
+                  placeholder="https://images.unsplash.com/..."
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-obsidian-outline" data-bs-dismiss="modal">
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-obsidian">Guardar Producto</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Compra Exitosa -->
+    <div
+      class="modal fade"
+      id="compraExitosaModal"
+      tabindex="-1"
+      aria-labelledby="compraExitosaModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content obsidian-modal">
+          <div class="modal-header modal-header-crimson">
+            <h5 class="modal-title" id="compraExitosaModalLabel">Pedido Confirmado</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body text-center py-4">
+            <div class="confirm-icon mb-2">✓</div>
+            <h4>¡Tu pedido fue registrado!</h4>
+            <p class="text-muted-obsidian mb-2">
+              Pedido <strong>#<span id="modal-pedido-id">-</span></strong> — Estado:
+              <span class="badge bg-warning text-dark text-uppercase" id="modal-pedido-estado">pendiente</span>
+            </p>
+            <p class="fs-5 mb-0">
+              Total confirmado: <strong class="text-gold">\$<span id="modal-total">0.00</span></strong>
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-obsidian" data-bs-dismiss="modal">
+              Continuar Comprando
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
